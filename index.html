@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт доходов и расходов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">₽</span>
+      <div>
+        <h1>Учёт доходов и расходов</h1>
+        <p class="subtitle">Т3 № 2.3 — операции, фильтры, баланс, сводка и диаграмма</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="btnDemo">Пример (6 операций)</button>
+      <button type="button" class="btn btn-ghost" id="btnClear">Очистить всё</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= БАЛАНС ================= -->
+    <section class="card balance-card">
+      <div class="balance-main">
+        <span class="balance-label">Текущий баланс <small>(все доходы − все расходы)</small></span>
+        <strong id="balanceValue" class="balance-value">0,00 ₽</strong>
+      </div>
+      <div class="balance-extra">
+        <div class="mini mini-income">
+          <span>Всего доходов</span>
+          <strong id="totalIncome">0,00 ₽</strong>
+        </div>
+        <div class="mini mini-expense">
+          <span>Всего расходов</span>
+          <strong id="totalExpense">0,00 ₽</strong>
+        </div>
+        <div class="mini">
+          <span>Операций</span>
+          <strong id="totalCount">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ФОРМА ================= -->
+    <section class="card">
+      <div class="card-head">
+        <h2 id="formTitle">Добавление операции</h2>
+      </div>
+
+      <form id="opForm" novalidate>
+        <div class="field">
+          <label for="fDate">Дата</label>
+          <input type="date" id="fDate">
+          <p class="hint" id="hintDate"></p>
+        </div>
+
+        <div class="field">
+          <label class="label-like">Тип операции</label>
+          <div class="segmented">
+            <label class="seg">
+              <input type="radio" name="opType" value="income">
+              <span class="seg-income">Доход</span>
+            </label>
+            <label class="seg">
+              <input type="radio" name="opType" value="expense" checked>
+              <span class="seg-expense">Расход</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fCategory">Категория</label>
+          <select id="fCategory"></select>
+          <p class="hint" id="hintCategory"></p>
+        </div>
+
+        <div class="field">
+          <label for="fAmount">Сумма</label>
+          <input type="text" id="fAmount" inputmode="decimal" autocomplete="off"
+                 placeholder="Например, 1500">
+          <p class="hint" id="hintAmount"></p>
+        </div>
+
+        <div class="field">
+          <label for="fComment">Комментарий</label>
+          <input type="text" id="fComment" maxlength="120" autocomplete="off"
+                 placeholder="Необязательно">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btnSubmit">Добавить</button>
+          <button type="button" class="btn btn-ghost" id="btnCancelEdit" hidden>Отмена</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= СВОДКА ЗА МЕСЯЦ ================= -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Сводка за месяц</h2>
+        <input type="month" id="sumMonth" aria-label="Месяц сводки">
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat stat-income">
+          <span>Доходы за месяц</span>
+          <strong id="sumIncome">0,00 ₽</strong>
+        </div>
+        <div class="stat stat-expense">
+          <span>Расходы за месяц</span>
+          <strong id="sumExpense">0,00 ₽</strong>
+        </div>
+        <div class="stat stat-diff">
+          <span>Разница (доходы − расходы)</span>
+          <strong id="sumDiff">0,00 ₽</strong>
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <h3>Доли категорий за месяц</h3>
+
+        <div class="chart-area">
+          <div class="chart-empty" id="chartEmpty">Нет данных</div>
+          <svg id="donut" viewBox="0 0 220 220" role="img" aria-label="Диаграмма долей категорий">
+            <g id="donutSegments" transform="rotate(-90 110 110)"></g>
+            <text id="donutTotal" x="110" y="106" text-anchor="middle" class="donut-total"></text>
+            <text id="donutCaption" x="110" y="128" text-anchor="middle" class="donut-caption">за месяц</text>
+          </svg>
+          <ul class="legend" id="legend"></ul>
+        </div>
+
+        <p class="chart-note">Категории доходов показаны зелёным, расходов — оранжевым.</p>
+      </div>
+
+      <div class="cat-block">
+        <h3>Суммы по категориям</h3>
+        <div id="catSummary" class="cat-summary"></div>
+      </div>
+    </section>
+
+    <!-- ================= ФИЛЬТРЫ + СПИСОК ================= -->
+    <section class="card wide">
+      <div class="card-head">
+        <h2>Список операций</h2>
+        <span class="counter" id="listCounter">0 операций</span>
+      </div>
+
+      <div class="filters">
+        <div class="filter">
+          <label for="fType">Тип</label>
+          <select id="fType">
+            <option value="all">Все типы</option>
+            <option value="income">Только доходы</option>
+            <option value="expense">Только расходы</option>
+          </select>
+        </div>
+
+        <div class="filter">
+          <label for="fCat">Категория</label>
+          <select id="fCat">
+            <option value="all">Все категории</option>
+          </select>
+        </div>
+
+        <div class="filter">
+          <label for="fMonth">Месяц</label>
+          <select id="fMonth">
+            <option value="all">Все месяцы</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="btnResetFilters">Сбросить фильтры</button>
+      </div>
+
+      <div class="table-head">
+        <span>Дата</span>
+        <span>Тип</span>
+        <span>Категория</span>
+        <span>Комментарий</span>
+        <span class="num">Сумма</span>
+        <span class="act">Действия</span>
+      </div>
+
+      <div id="opList" class="op-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= ДИАЛОГ УДАЛЕНИЯ ================= -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Удалить операцию?</h3>
+      <p id="modalText">Действие нельзя отменить.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modalCancel">Отмена</button>
+        <button type="button" class="btn btn-danger" id="modalOk">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
