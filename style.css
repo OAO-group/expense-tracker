@@ -1,5 +1,3 @@
-/* ===== Учёт доходов и расходов — стили ===== */
-
 :root{
   --bg: #f2f4f8;
   --card: #ffffff;
@@ -31,7 +29,6 @@ h1,h2,h3{ margin: 0; }
 h2{ font-size: 18px; }
 h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
 
-/* ---------- Шапка ---------- */
 .app-header{
   display: flex;
   flex-wrap: wrap;
@@ -53,7 +50,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
 .subtitle{ margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .header-actions{ display: flex; gap: 10px; }
 
-/* ---------- Сетка ---------- */
 .layout{
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.35fr);
@@ -67,7 +63,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
   .layout{ grid-template-columns: 1fr; }
 }
 
-/* ---------- Карточки ---------- */
 .card{
   background: var(--card);
   border: 1px solid var(--line);
@@ -81,7 +76,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
 }
 .counter{ font-size: 13px; color: var(--muted); }
 
-/* ---------- Баланс ---------- */
 .balance-card{
   display: flex; flex-wrap: wrap; gap: 20px;
   align-items: center; justify-content: space-between;
@@ -107,7 +101,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
 .mini-income strong{ color: #5df2a4; }
 .mini-expense strong{ color: #ffb08f; }
 
-/* ---------- Кнопки ---------- */
 .btn{
   border: 1px solid transparent;
   border-radius: 10px;
@@ -126,7 +119,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
 .btn-danger:hover{ background: #b4231a; }
 .btn-sm{ padding: 5px 10px; font-size: 13px; border-radius: 8px; }
 
-/* ---------- Форма ---------- */
 .field{ margin-bottom: 14px; }
 .field label, .label-like, .filter label{
   display: block; font-size: 13px; font-weight: 600;
@@ -173,7 +165,6 @@ input.invalid{
 
 .form-actions{ display: flex; gap: 10px; margin-top: 16px; }
 
-/* ---------- Сводка ---------- */
 input[type="month"]{ max-width: 170px; }
 .stat-grid{
   display: grid;
@@ -197,7 +188,6 @@ input[type="month"]{ max-width: 170px; }
 .stat-diff strong.pos{ color: var(--income); }
 .stat-diff strong.neg{ color: var(--danger); }
 
-/* ---------- Диаграмма ---------- */
 .chart-block{ border-top: 1px dashed var(--line); padding-top: 14px; }
 .chart-block h3, .cat-block h3{ margin-bottom: 10px; }
 .chart-area{
@@ -232,7 +222,6 @@ input[type="month"]{ max-width: 170px; }
 .legend .lg-val{ font-weight: 600; min-width: 92px; text-align: right; }
 .chart-note{ font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
 
-/* ---------- Сводка по категориям ---------- */
 .cat-block{ border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
 .cat-summary .grp-title{
   font-size: 13px; font-weight: 700; margin: 8px 0 4px;
@@ -249,7 +238,6 @@ input[type="month"]{ max-width: 170px; }
 .cat-row.expense .cat-sum{ color: var(--expense); }
 .cat-empty{ color: var(--muted); font-size: 14px; padding: 6px 2px; }
 
-/* ---------- Фильтры ---------- */
 .filters{
   display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;
   background: #f7f9fc; border: 1px solid var(--line);
@@ -258,7 +246,6 @@ input[type="month"]{ max-width: 170px; }
 .filter{ flex: 1 1 160px; min-width: 150px; }
 .filters .btn{ flex: 0 0 auto; }
 
-/* ---------- Список операций ---------- */
 .table-head, .op-row{
   display: grid;
   grid-template-columns: 96px 92px 1.1fr 1.5fr 130px 132px;
@@ -301,7 +288,6 @@ input[type="month"]{ max-width: 170px; }
   padding: 26px 14px; font-size: 14.5px;
 }
 
-/* ---------- Модальное окно ---------- */
 .modal-backdrop{
   position: fixed; inset: 0;
   background: rgba(16,24,40,.55);
