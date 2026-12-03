@@ -242,21 +242,38 @@ function renderSummary() {
   renderCategorySummary(list);
 }
 
+function fmtShare(share) {
+  const p = share * 100;
+  if (p < 0.1) return '&lt;0,1%';
+  return p.toFixed(1) + '%';
+}
+
+function fitDonutTotal(el) {
+  const maxW = 100;
+  const w = el.getComputedTextLength();
+  if (w > maxW) {
+    const size = parseFloat(getComputedStyle(el).fontSize) || 17;
+    el.style.fontSize = Math.max(9, Math.floor(size * maxW / w)) + 'px';
+  }
+}
+
 function renderChart(list) {
   const svg = $('#donut');
   const g = $('#donutSegments');
   const area = svg.closest('.chart-area');
   const legend = $('#legend');
+  const totalEl = $('#donutTotal');
 
   const groups = byCategory(list).sort((a, b) => b.sum - a.sum);
   const total = round2(groups.reduce((s, x) => s + x.sum, 0));
 
   legend.innerHTML = '';
   g.innerHTML = '';
+  totalEl.textContent = '';
+  totalEl.style.fontSize = '';
 
   if (total <= 0 || groups.length === 0) {
     area.classList.add('empty');
-    $('#donutTotal').textContent = '';
     return;
   }
   area.classList.remove('empty');
@@ -285,14 +302,15 @@ function renderChart(list) {
     li.innerHTML =
       `<span class="dot" style="background:${COLORS[i % COLORS.length]}"></span>` +
       `<span class="lg-name">${escapeHtml(grp.category)} · ${grp.type === 'income' ? 'доход' : 'расход'}</span>` +
-      `<span class="lg-pct">${(share * 100).toFixed(1)}%</span>` +
+      `<span class="lg-pct">${fmtShare(share)}</span>` +
       `<span class="lg-val">${money(grp.sum)}</span>`;
     legend.appendChild(li);
 
     offset += len;
   });
 
-  $('#donutTotal').textContent = money(total);
+  totalEl.textContent = money(total);
+  fitDonutTotal(totalEl);
 }
 
 function renderCategorySummary(list) {
