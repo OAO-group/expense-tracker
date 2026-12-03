@@ -5,8 +5,8 @@
 
 ## Ссылки
 
-- **Сайт (GitHub Pages):** https://makswork.github.io/expense-tracker/
-- **Репозиторий:** https://github.com/makswork/expense-tracker
+- **Сайт (GitHub Pages):** https://oao-group.github.io/expense-tracker/
+- **Репозиторий:** https://github.com/OAO-group/expense-tracker
 
 ## Технологии
 
