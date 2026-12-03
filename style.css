@@ -47,7 +47,6 @@ h3{ font-size: 15px; color: var(--muted); font-weight: 600; }
   box-shadow: 0 6px 16px rgba(47,109,246,.35);
 }
 .app-header h1{ font-size: 22px; }
-.subtitle{ margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .header-actions{ display: flex; gap: 10px; }
 
 .layout{
