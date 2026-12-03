@@ -1,8 +1,4 @@
-/* ===== Учёт доходов и расходов — логика приложения ===== */
-
 'use strict';
-
-/* ---------- Константы ---------- */
 
 const STORAGE_KEY = 'rabota1_operations_v1';
 
@@ -21,15 +17,11 @@ const MONTH_NAMES = [
   'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
 ];
 
-/* ---------- Состояние ---------- */
-
-let operations = load();          // {id, date, type, category, amount, comment}
-let editingId = null;             // id редактируемой операции или null
-let pendingDeleteId = null;       // операция, ожидающая подтверждения удаления
+let operations = load();
+let editingId = null;
+let pendingDeleteId = null;
 
 const filters = { type: 'all', category: 'all', month: 'all' };
-
-/* ---------- Утилиты ---------- */
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -49,7 +41,7 @@ function fmtDate(iso) {
 }
 
 function currentMonth() {
-  return new Date().toISOString().slice(0, 7); // 'YYYY-MM'
+  return new Date().toISOString().slice(0, 7);
 }
 
 function monthTitle(ym) {
@@ -60,8 +52,6 @@ function monthTitle(ym) {
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
-
-/* ---------- Хранение (localStorage) ---------- */
 
 function load() {
   try {
@@ -87,12 +77,6 @@ function save() {
   }
 }
 
-/* ---------- Валидация ---------- */
-
-/**
- * Сумма должна быть числом больше нуля.
- * Пустое поле, буквы, ноль и отрицательное значение — не сохраняются.
- */
 function parseAmount(raw) {
   const s = String(raw ?? '').trim().replace(/\s/g, '').replace(',', '.');
   if (s === '') {
@@ -128,8 +112,6 @@ function clearFormHints() {
   setHint($('#fCategory'), $('#hintCategory'), '');
   setHint($('#fAmount'), $('#hintAmount'), '');
 }
-
-/* ---------- Категории ---------- */
 
 function currentFormType() {
   return document.querySelector('input[name="opType"]:checked').value;
@@ -199,8 +181,6 @@ function getMonths() {
   return Array.from(set).sort().reverse();
 }
 
-/* ---------- Расчёты ---------- */
-
 function totals(list) {
   let income = 0, expense = 0;
   for (const o of list) {
@@ -233,8 +213,6 @@ function filteredOperations() {
   });
 }
 
-/* ---------- Отрисовка: баланс ---------- */
-
 function renderBalance() {
   const t = totals(operations);
   const el = $('#balanceValue');
@@ -246,8 +224,6 @@ function renderBalance() {
   $('#totalExpense').textContent = money(t.expense);
   $('#totalCount').textContent = String(operations.length);
 }
-
-/* ---------- Отрисовка: сводка за месяц ---------- */
 
 function renderSummary() {
   const month = $('#sumMonth').value || currentMonth();
@@ -279,15 +255,15 @@ function renderChart(list) {
   g.innerHTML = '';
 
   if (total <= 0 || groups.length === 0) {
-    area.classList.add('empty');   // состояние «Нет данных»
+    area.classList.add('empty');
     $('#donutTotal').textContent = '';
     return;
   }
   area.classList.remove('empty');
 
-  const R = 74;                       // радиус окружности
-  const C = 2 * Math.PI * R;          // длина окружности
-  let offset = 0;                     // смещение сегмента
+  const R = 74;
+  const C = 2 * Math.PI * R;
+  let offset = 0;
 
   groups.forEach((grp, i) => {
     const share = grp.sum / total;
@@ -357,8 +333,6 @@ function renderCategorySummary(list) {
   }
 }
 
-/* ---------- Отрисовка: список операций ---------- */
-
 function renderList() {
   const wrap = $('#opList');
   const list = filteredOperations().slice().sort((a, b) => {
@@ -417,16 +391,12 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"]/g, ch => map[ch]);
 }
 
-/* ---------- Полный рендер ---------- */
-
 function renderAll() {
   renderBalance();
   fillFilterMonths();
   renderList();
   renderSummary();
 }
-
-/* ---------- Форма: добавление / редактирование ---------- */
 
 function resetForm() {
   editingId = null;
@@ -468,19 +438,17 @@ function handleSubmit(e) {
   e.preventDefault();
   clearFormHints();
 
-  // --- дата ---
   const date = $('#fDate').value;
   if (!date) {
     setHint($('#fDate'), $('#hintDate'), 'Укажите дату операции');
     return;
   }
 
-  // --- сумма: только число больше нуля ---
   const amountResult = parseAmount($('#fAmount').value);
   if (!amountResult.ok) {
     setHint($('#fAmount'), $('#hintAmount'), amountResult.msg);
     $('#fAmount').focus();
-    return; // ничего не сохраняем
+    return;
   }
 
   const type = currentFormType();
@@ -505,8 +473,6 @@ function handleSubmit(e) {
   renderAll();
 }
 
-/* ---------- Удаление с подтверждением ---------- */
-
 function askDelete(id) {
   const op = operations.find(o => o.id === id);
   if (!op) return;
@@ -530,8 +496,6 @@ function confirmDelete() {
   closeDeleteModal();
   renderAll();
 }
-
-/* ---------- Пример данных и очистка ---------- */
 
 function demoDate(day) {
   const now = new Date();
@@ -570,21 +534,16 @@ function clearAll() {
   renderAll();
 }
 
-/* ---------- Инициализация ---------- */
-
 function init() {
-  // форма
   $('#opForm').addEventListener('submit', handleSubmit);
   $('#btnCancelEdit').addEventListener('click', resetForm);
   document.querySelectorAll('input[name="opType"]').forEach(r => {
     r.addEventListener('change', () => fillFormCategories());
   });
 
-  // подсказки пропадают, как только пользователь начал исправлять поле
   $('#fAmount').addEventListener('input', () => setHint($('#fAmount'), $('#hintAmount'), ''));
   $('#fDate').addEventListener('change', () => setHint($('#fDate'), $('#hintDate'), ''));
 
-  // фильтры — работают одновременно
   $('#fType').addEventListener('change', e => { filters.type = e.target.value; renderList(); });
   $('#fCat').addEventListener('change', e => { filters.category = e.target.value; renderList(); });
   $('#fMonth').addEventListener('change', e => { filters.month = e.target.value; renderList(); });
@@ -598,7 +557,6 @@ function init() {
     renderList();
   });
 
-  // действия в списке
   $('#opList').addEventListener('click', e => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
@@ -608,7 +566,6 @@ function init() {
     if (btn.dataset.action === 'delete') askDelete(row.dataset.id);
   });
 
-  // модальное окно удаления
   $('#modalOk').addEventListener('click', confirmDelete);
   $('#modalCancel').addEventListener('click', closeDeleteModal);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeDeleteModal(); });
@@ -616,14 +573,11 @@ function init() {
     if (e.key === 'Escape' && !$('#modal').hidden) closeDeleteModal();
   });
 
-  // сводка: выбор месяца
   $('#sumMonth').addEventListener('change', renderSummary);
 
-  // служебные кнопки
   $('#btnDemo').addEventListener('click', loadDemo);
   $('#btnClear').addEventListener('click', clearAll);
 
-  // стартовое состояние
   fillFormCategories();
   $('#fDate').value = new Date().toISOString().slice(0, 10);
   $('#sumMonth').value = currentMonth();
